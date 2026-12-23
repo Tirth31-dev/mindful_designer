@@ -15,6 +15,10 @@ import appCss from "../styles.css?url";
 import { GlobalCursorGlow } from "../components/motion/GlobalCursorGlow";
 import { ThemeProvider } from "../components/theme/ThemeProvider";
 
+const APP_BASE = import.meta.env.BASE_URL.endsWith("/")
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+
 // Runs synchronously before first paint to prevent theme flash on reload.
 const THEME_INIT_SCRIPT = `(function(){try{var k='mindful-designer-theme';var s=localStorage.getItem(k);var t=(s==='light'||s==='dark')?s:(window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');if(t==='dark'){document.documentElement.classList.add('dark');}else{document.documentElement.classList.remove('dark');}document.documentElement.style.colorScheme=t;}catch(e){document.documentElement.classList.add('dark');}})();`;
 
@@ -64,7 +68,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
             Try again
           </button>
           <a
-            href={import.meta.env.BASE_URL}
+            href={APP_BASE}
             className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
           >
             Go home
@@ -106,7 +110,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: `${import.meta.env.BASE_URL}favicon.svg`, type: "image/svg+xml" },
+      { rel: "icon", href: `${APP_BASE}favicon.svg`, type: "image/svg+xml" },
     ],
   }),
   shellComponent: RootShell,

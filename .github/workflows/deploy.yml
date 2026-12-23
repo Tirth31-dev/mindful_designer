@@ -34,7 +34,7 @@ jobs:
         run: npm run build
         env:
           # Change to "/" when switching to a custom domain with public/CNAME.
-          VITE_BASE_PATH: /fine-art-pixels/
+          VITE_BASE_PATH: /mindfull_designer/
 
       - name: Prepare GitHub Pages artifacts (404 fallback + .nojekyll)
         run: |

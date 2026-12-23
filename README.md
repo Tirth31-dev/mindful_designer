@@ -2,7 +2,7 @@
 
 A Fine Art–led graphic design agency portfolio showcasing brand identities, packaging, posters, typography, creative direction, and digital design with editorial motion and full light/dark theming.
 
-> **Live Preview:** `https://your-domain.com` *(replace with your deployed URL)*
+> **Live Preview:** [https://tirth31-dev.github.io/mindfull_designer/](https://tirth31-dev.github.io/mindfull_designer/)
 
 ## Key Features
 
