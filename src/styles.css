@@ -1,0 +1,314 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+@import "lenis/dist/lenis.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * ============================================================================
+ * Mindful Designer — Semantic Light & Dark Theme System
+ *
+ * - Light Theme (`:root`)  : Luxury Fine-Art Gallery (#F4F0E8 / #FFFFFF / #0D0D0F)
+ * - Dark Theme  (`.dark`)  : Default Viral Studio   (#08080A / #16161A / #F5F3EE)
+ *
+ * To tweak the signature pop accent, edit `--accent` inside `:root` and `.dark`.
+ * ============================================================================
+ */
+
+:root {
+  --radius: 0.75rem;
+
+  /* Light Theme — Luxury Fine-Art Gallery */
+  --bg: #f4f0e8;
+  --bg-alt: #ece6da;
+  --surface: #ffffff;
+  --fg: #0d0d0f;
+  --fg-muted: #524e48;
+  --border: rgba(13, 13, 15, 0.11);
+  --glass: rgba(244, 240, 232, 0.78);
+  --accent: #e63f12;
+  --accent-fg: #ffffff;
+  --grain-opacity: 0.025;
+  --spotlight-rgb: 230, 63, 18;
+  --spotlight-alpha: 0.075;
+  --shadow-card: 0 20px 50px -24px rgba(13, 13, 15, 0.18);
+  --shadow-pill: 0 14px 32px -12px rgba(13, 13, 15, 0.16);
+  --cursor-idle-border: rgba(13, 13, 15, 0.45);
+  --scrim: rgba(13, 13, 15, 0.65);
+
+  /* Semantic aliases for shadcn/ui & legacy utilities */
+  --background: var(--bg);
+  --foreground: var(--fg);
+  --card: var(--surface);
+  --card-foreground: var(--fg);
+  --popover: var(--surface);
+  --popover-foreground: var(--fg);
+  --primary: var(--accent);
+  --primary-foreground: var(--accent-fg);
+  --secondary: var(--bg-alt);
+  --secondary-foreground: var(--fg);
+  --muted: var(--bg-alt);
+  --muted-foreground: var(--fg-muted);
+  --input: var(--border);
+  --ring: var(--accent);
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+}
+
+.dark {
+  /* Dark Theme — Default Viral Studio Look */
+  --bg: #08080a;
+  --bg-alt: #111114;
+  --surface: #16161a;
+  --fg: #f5f3ee;
+  --fg-muted: #a1a1aa;
+  --border: rgba(245, 243, 238, 0.1);
+  --glass: rgba(12, 12, 15, 0.72);
+  --accent: #ff4d1c;
+  --accent-fg: #ffffff;
+  --grain-opacity: 0.035;
+  --spotlight-rgb: 255, 77, 28;
+  --spotlight-alpha: 0.14;
+  --shadow-card: 0 28px 70px -24px rgba(0, 0, 0, 0.85);
+  --shadow-pill: 0 16px 36px -14px rgba(0, 0, 0, 0.75);
+  --cursor-idle-border: rgba(245, 243, 238, 0.45);
+  --scrim: rgba(8, 8, 10, 0.84);
+
+  --background: var(--bg);
+  --foreground: var(--fg);
+  --card: var(--surface);
+  --card-foreground: var(--fg);
+  --popover: var(--surface);
+  --popover-foreground: var(--fg);
+  --primary: var(--accent);
+  --primary-foreground: var(--accent-fg);
+  --secondary: var(--bg-alt);
+  --secondary-foreground: var(--fg);
+  --muted: var(--bg-alt);
+  --muted-foreground: var(--fg-muted);
+  --input: rgba(245, 243, 238, 0.14);
+  --ring: var(--accent);
+}
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+
+  /* Semantic theme utility classes */
+  --color-theme: var(--bg);
+  --color-theme-alt: var(--bg-alt);
+  --color-surface: var(--surface);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-line: var(--border);
+  --color-glass: var(--glass);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+
+  /* Backward-compatible Tailwind mappings */
+  --color-background: var(--bg);
+  --color-foreground: var(--fg);
+  --color-card: var(--surface);
+  --color-card-foreground: var(--fg);
+  --color-popover: var(--surface);
+  --color-popover-foreground: var(--fg);
+  --color-primary: var(--accent);
+  --color-primary-foreground: var(--accent-fg);
+  --color-secondary: var(--bg-alt);
+  --color-secondary-foreground: var(--fg);
+  --color-muted: var(--bg-alt);
+  --color-muted-foreground: var(--fg-muted);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--accent);
+  --color-ring-offset-background: var(--bg);
+
+  --font-display: "Syne", system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, Cambria, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg);
+    color: var(--fg);
+    overflow-x: clip;
+  }
+
+  html.lenis {
+    scroll-behavior: auto;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+    min-height: 100dvh;
+    transition:
+      background-color 0.3s ease-out,
+      color 0.3s ease-out;
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-fg);
+  }
+}
+
+/* View Transitions API circular reveal for smooth theme toggling */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+@utility display-grotesk {
+  font-family: var(--font-display);
+  letter-spacing: -0.04em;
+  line-height: 1.02;
+}
+
+@utility display-serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+/* Tactile fine-art film grain overlay (theme-aware opacity) */
+@utility film-grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: calc(var(--grain-opacity) * 0.72);
+  transform: translateZ(0);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+}
+
+@media (min-width: 768px) {
+  .film-grain-overlay {
+    opacity: var(--grain-opacity);
+  }
+}
+
+@utility pt-safe {
+  padding-top: max(env(safe-area-inset-top), 0.75rem);
+}
+
+@utility pb-safe {
+  padding-bottom: max(env(safe-area-inset-bottom), 0.75rem);
+}
+
+@utility no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Bottom-to-top Studio Vermilion liquid wipe hover */
+.btn-liquid-wipe {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.btn-liquid-wipe::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--accent);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-liquid-wipe:hover::before,
+.btn-liquid-wipe:focus-visible::before {
+  transform: scaleY(1);
+}
+
+/* Slow rotating circular stamp badge */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@utility animate-spin-slow {
+  animation: spin-slow 22s linear infinite;
+}
+
+/* Live availability pulsing dot */
+@keyframes status-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(1.35);
+  }
+}
+
+@utility animate-status-pulse {
+  animation: status-pulse 2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  [data-preloader] {
+    display: none !important;
+  }
+  .animate-spin-slow,
+  .animate-status-pulse {
+    animation: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
