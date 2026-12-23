@@ -35,13 +35,17 @@ export function HorizontalPosterStrip({ onSelectProject }: HorizontalPosterStrip
 
   useEffect(() => {
     if (typeof window === "undefined") return;
-    const desktopQuery = window.matchMedia("(min-width: 768px)");
+    // Use native touch swipe + snap on mobile/tablet (< 1024px) and scroll-linked glide on desktop.
+    const desktopQuery = window.matchMedia("(min-width: 1024px)");
+    const coarseQuery = window.matchMedia("(pointer: coarse)");
 
-    const update = () => setDesktopGlide(desktopQuery.matches);
+    const update = () => setDesktopGlide(desktopQuery.matches && !coarseQuery.matches);
     update();
     desktopQuery.addEventListener("change", update);
+    coarseQuery.addEventListener("change", update);
     return () => {
       desktopQuery.removeEventListener("change", update);
+      coarseQuery.removeEventListener("change", update);
     };
   }, []);
 

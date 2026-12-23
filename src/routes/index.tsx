@@ -267,7 +267,7 @@ function Index() {
             id="home"
             className="relative overflow-x-clip bg-[var(--bg)] pt-24 pb-12 transition-colors duration-300 ease-out sm:pt-28 sm:pb-16 md:pt-32 md:pb-20"
           >
-            <div className="relative mx-auto grid max-w-[1440px] items-center gap-10 px-4 sm:gap-12 sm:px-6 md:grid-cols-12 md:gap-8 lg:gap-10 lg:px-10">
+            <div className="relative z-[10] mx-auto grid max-w-[1440px] items-center gap-10 px-4 sm:gap-12 sm:px-6 md:grid-cols-12 md:gap-8 lg:gap-10 lg:px-10">
               {/* Left Copy & Fluid Headline */}
               <div className="md:col-span-6 lg:col-span-7">
                 <Reveal
@@ -400,7 +400,7 @@ function Index() {
             </div>
 
             {/* Quick Client-Trust Strip */}
-            <div className="relative mx-auto mt-10 max-w-[1440px] px-4 sm:mt-14 sm:px-6 md:mt-16 lg:px-10">
+            <div className="relative z-[10] mx-auto mt-10 max-w-[1440px] px-4 sm:mt-14 sm:px-6 md:mt-16 lg:px-10">
               <div className="grid grid-cols-2 divide-x divide-y divide-[var(--border)] overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] transition-colors duration-300 ease-out md:grid-cols-4 md:divide-y-0">
                 {TRUST_STRIP.map((item, index) => (
                   <Reveal
@@ -433,7 +433,7 @@ function Index() {
             id="portfolio"
             className="relative bg-[var(--bg)] px-4 py-14 transition-colors duration-300 ease-out sm:px-6 md:py-20 lg:px-10 lg:py-28"
           >
-            <div className="mx-auto max-w-[1440px]">
+            <div className="relative z-[10] mx-auto max-w-[1440px]">
               <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
                 <div>
                   <Reveal
@@ -693,7 +693,7 @@ function Index() {
             style={{ backgroundColor: "rgba(var(--spotlight-rgb), var(--spotlight-alpha))" }}
           />
 
-          <div className="relative mx-auto max-w-[1440px]">
+          <div className="relative z-[10] mx-auto max-w-[1440px]">
             <div className="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
               <div className="lg:col-span-7">
                 <Reveal
@@ -706,7 +706,7 @@ function Index() {
                   </span>
                 </Reveal>
 
-                <h2 className="display-grotesk mt-6 text-[clamp(2.45rem,8vw,6.8rem)] font-extrabold uppercase leading-[1.04] text-[var(--fg)] sm:mt-7">
+                <h2 className="display-grotesk mt-6 text-[clamp(2rem,7.2vw,6.4rem)] font-extrabold uppercase leading-[1.04] text-[var(--fg)] sm:mt-7">
                   <MaskedLine>Let&apos;s build</MaskedLine>
                   <MaskedLine delay={0.07}>something</MaskedLine>
                   <MaskedLine delay={0.14}>

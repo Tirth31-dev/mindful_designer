@@ -316,32 +316,43 @@
   display: flex;
   width: max-content;
   will-change: transform;
-  animation: marquee-left 22s linear infinite;
+  animation: marquee-left 65s linear infinite;
 }
 
 .marquee-track-right {
   display: flex;
   width: max-content;
   will-change: transform;
-  animation: marquee-right 26s linear infinite;
+  animation: marquee-right 78s linear infinite;
+}
+
+/* Rotating circular stamp badge (global, outside any @layer) */
+@keyframes md-stamp-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+button.md-stamp-button > svg.md-stamp-ring {
+  transform-box: border-box;
+  transform-origin: 50% 50%;
+  will-change: transform;
+  animation: md-stamp-spin 14s linear infinite;
+}
+
+button.md-stamp-button:hover > svg.md-stamp-ring {
+  animation-duration: 7s;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
+  /* Keep ambient visual animations (marquees, spinning stamp, status dot) running smoothly */
   [data-preloader] {
     display: none !important;
-  }
-  .animate-spin-slow,
-  .animate-status-pulse {
-    animation: none !important;
-  }
-  *:not(.marquee-track-left):not(.marquee-track-right),
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
   }
 }

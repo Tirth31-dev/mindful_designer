@@ -64,10 +64,15 @@ export function CustomCursor() {
   useEffect(() => {
     if (typeof window === "undefined") return;
     const fine = window.matchMedia("(hover: hover) and (pointer: fine)");
-    const update = () => setEnabled(fine.matches);
+    const coarse = window.matchMedia("(pointer: coarse)");
+    const update = () => setEnabled(fine.matches && !coarse.matches);
     update();
     fine.addEventListener("change", update);
-    return () => fine.removeEventListener("change", update);
+    coarse.addEventListener("change", update);
+    return () => {
+      fine.removeEventListener("change", update);
+      coarse.removeEventListener("change", update);
+    };
   }, []);
 
   useEffect(() => {

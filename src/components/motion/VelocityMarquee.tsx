@@ -70,7 +70,7 @@ export function VelocityMarquee() {
       aria-label="Core studio disciplines marquee"
       className="relative overflow-x-clip bg-[var(--bg)] py-8 transition-colors duration-300 ease-out sm:py-10 md:py-14"
     >
-      <div className="relative flex flex-col gap-2.5 overflow-x-clip sm:gap-3">
+      <div className="relative flex flex-col gap-2.5 overflow-hidden sm:gap-3">
         <div className="-mx-8 -rotate-[1.5deg] bg-[var(--accent)] shadow-[0_14px_32px_-16px_rgba(230,63,18,0.45)]">
           <TickerRibbon
             direction="left"

@@ -7,37 +7,10 @@ interface StampBadgeProps {
   className?: string;
 }
 
-// High specificity (0,2,2) beats the global prefers-reduced-motion selector (0,2,0)
-// without touching src/styles.css.
-const STAMP_SPIN_CSS = `
-@keyframes md-stamp-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-button.md-stamp-button > svg.md-stamp-ring {
-  transform-box: border-box;
-  transform-origin: 50% 50%;
-  will-change: transform;
-  animation-name: md-stamp-spin !important;
-  animation-duration: 14s !important;
-  animation-timing-function: linear !important;
-  animation-iteration-count: infinite !important;
-}
-
-button.md-stamp-button:hover > svg.md-stamp-ring {
-  animation-duration: 7s !important;
-}
-`;
-
 /**
  * Circular stamp badge with a continuously rotating outer SVG text ring
- * (14s linear infinite, 7s on hover) and a completely stationary center
- * orange circle + white arrow.
+ * (global `@keyframes md-stamp-spin` in `src/styles.css`, 14s linear infinite,
+ * 7s on hover) and a stationary center orange circle + white arrow.
  */
 export function StampBadge({ onClick, className }: StampBadgeProps) {
   return (
@@ -51,7 +24,6 @@ export function StampBadge({ onClick, className }: StampBadgeProps) {
         className,
       )}
     >
-      <style>{STAMP_SPIN_CSS}</style>
       <svg
         viewBox="0 0 120 120"
         className="md-stamp-ring pointer-events-none size-full p-2"

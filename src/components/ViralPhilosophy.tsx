@@ -32,7 +32,7 @@ export function ViralPhilosophy({ onBook }: ViralPhilosophyProps) {
       ref={sectionRef}
       className="relative overflow-x-clip bg-[var(--bg)] px-4 py-14 text-[var(--fg)] transition-colors duration-300 ease-out sm:px-6 md:py-24 lg:px-10 lg:py-32"
     >
-      <div className="relative mx-auto max-w-[1440px]">
+      <div className="relative z-[10] mx-auto max-w-[1440px]">
         <div className="flex flex-wrap items-center justify-between gap-6">
           <Reveal
             className="flex items-center gap-2.5 text-[11px] font-bold tracking-[0.18em] uppercase text-[var(--accent)]"
