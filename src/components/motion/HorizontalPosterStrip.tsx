@@ -31,20 +31,17 @@ export function HorizontalPosterStrip({ onSelectProject }: HorizontalPosterStrip
     offset: ["start end", "end start"],
   });
 
-  const x = useTransform(scrollYProgress, [0, 1], ["2%", "-18%"]);
+  const x = useTransform(scrollYProgress, [0, 1], ["4%", "-24%"]);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
-    const desktopQuery = window.matchMedia("(min-width: 768px) and (pointer: fine)");
-    const reducedQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const desktopQuery = window.matchMedia("(min-width: 768px)");
 
-    const update = () => setDesktopGlide(desktopQuery.matches && !reducedQuery.matches);
+    const update = () => setDesktopGlide(desktopQuery.matches);
     update();
     desktopQuery.addEventListener("change", update);
-    reducedQuery.addEventListener("change", update);
     return () => {
       desktopQuery.removeEventListener("change", update);
-      reducedQuery.removeEventListener("change", update);
     };
   }, []);
 
@@ -73,7 +70,7 @@ export function HorizontalPosterStrip({ onSelectProject }: HorizontalPosterStrip
       key: `${project.id}-reel`,
       targetId: project.id,
       title: project.title,
-      tag: project.year,
+      tag: project.category,
       image: project.image,
       width: project.width,
       height: project.height,

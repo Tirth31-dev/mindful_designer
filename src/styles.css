@@ -293,6 +293,39 @@
   animation: status-pulse 2s ease-in-out infinite;
 }
 
+/* Dual continuous marquee ribbons (global, outside any @layer) */
+@keyframes marquee-left {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0%, 0, 0);
+  }
+}
+
+.marquee-track-left {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee-left 22s linear infinite;
+}
+
+.marquee-track-right {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee-right 26s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -304,7 +337,7 @@
   .animate-status-pulse {
     animation: none !important;
   }
-  *,
+  *:not(.marquee-track-left):not(.marquee-track-right),
   *::before,
   *::after {
     animation-duration: 0.01ms !important;

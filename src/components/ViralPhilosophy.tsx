@@ -32,15 +32,6 @@ export function ViralPhilosophy({ onBook }: ViralPhilosophyProps) {
       ref={sectionRef}
       className="relative overflow-x-clip bg-[var(--bg)] px-4 py-14 text-[var(--fg)] transition-colors duration-300 ease-out sm:px-6 md:py-24 lg:px-10 lg:py-32"
     >
-      {/* Theme-aware subtle ambient glow */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 right-0 size-[280px] rounded-full blur-[70px] md:size-[440px] md:blur-[120px]"
-        style={{
-          backgroundColor: "rgba(var(--spotlight-rgb), var(--spotlight-alpha))",
-        }}
-      />
-
       <div className="relative mx-auto max-w-[1440px]">
         <div className="flex flex-wrap items-center justify-between gap-6">
           <Reveal

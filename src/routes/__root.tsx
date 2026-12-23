@@ -12,6 +12,7 @@ import { MotionConfig } from "framer-motion";
 import { type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import { GlobalCursorGlow } from "../components/motion/GlobalCursorGlow";
 import { ThemeProvider } from "../components/theme/ThemeProvider";
 
 // Runs synchronously before first paint to prevent theme flash on reload.
@@ -136,6 +137,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <ThemeProvider>
         <MotionConfig reducedMotion="user">
+          <GlobalCursorGlow />
           {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
           <Outlet />
         </MotionConfig>

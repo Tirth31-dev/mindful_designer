@@ -12,7 +12,7 @@ import {
   Sparkles,
   X,
 } from "lucide-react";
-import { useCallback, useEffect, useState, type FormEvent, type PointerEvent } from "react";
+import { useCallback, useEffect, useState, type FormEvent } from "react";
 
 import { MobileActionBar } from "@/components/MobileActionBar";
 import { CustomCursor } from "@/components/motion/CustomCursor";
@@ -77,8 +77,6 @@ function Index() {
   const [drawerSent, setDrawerSent] = useState(false);
   const [inlineSent, setInlineSent] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
-  const [canHover, setCanHover] = useState(false);
-  const [heroSpot, setHeroSpot] = useState({ x: 52, y: 38, active: false });
 
   const filteredProjects =
     filter === "All"
@@ -88,15 +86,6 @@ function Index() {
         );
 
   const isOverlayOpen = menuOpen || contactOpen || activeProjectIndex !== null;
-
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    const fine = window.matchMedia("(pointer: fine) and (hover: hover)");
-    const update = () => setCanHover(fine.matches);
-    update();
-    fine.addEventListener("change", update);
-    return () => fine.removeEventListener("change", update);
-  }, []);
 
   const openBookingDrawer = useCallback((service = "") => {
     const matched = SERVICES.find((s) => s.title === service || s.relatedCategory === service);
@@ -124,16 +113,6 @@ function Index() {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     target.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
   }, []);
-
-  const handleHeroPointerMove = (event: PointerEvent<HTMLElement>) => {
-    if (!canHover || event.pointerType !== "mouse") return;
-    const rect = event.currentTarget.getBoundingClientRect();
-    setHeroSpot({
-      x: ((event.clientX - rect.left) / rect.width) * 100,
-      y: ((event.clientY - rect.top) / rect.height) * 100,
-      active: true,
-    });
-  };
 
   const handleCopyEmail = async () => {
     try {
@@ -286,23 +265,8 @@ function Index() {
           {/* 1. SCROLL-STOPPING HERO */}
           <section
             id="home"
-            onPointerMove={handleHeroPointerMove}
-            onPointerLeave={() =>
-              canHover && setHeroSpot((prev) => ({ ...prev, active: false }))
-            }
             className="relative overflow-x-clip bg-[var(--bg)] pt-24 pb-12 transition-colors duration-300 ease-out sm:pt-28 sm:pb-16 md:pt-32 md:pb-20"
           >
-            {canHover && (
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 transition-opacity duration-500"
-                style={{
-                  opacity: heroSpot.active ? 1 : 0.7,
-                  background: `radial-gradient(640px circle at ${heroSpot.x}% ${heroSpot.y}%, rgba(var(--spotlight-rgb), var(--spotlight-alpha)), transparent 62%)`,
-                }}
-              />
-            )}
-
             <div className="relative mx-auto grid max-w-[1440px] items-center gap-10 px-4 sm:gap-12 sm:px-6 md:grid-cols-12 md:gap-8 lg:gap-10 lg:px-10">
               {/* Left Copy & Fluid Headline */}
               <div className="md:col-span-6 lg:col-span-7">
@@ -316,10 +280,24 @@ function Index() {
                   <span>Independent Graphic Design Agency</span>
                 </Reveal>
 
-                <h1 className="display-grotesk mt-5 text-[clamp(2.55rem,9.2vw,8rem)] font-extrabold uppercase text-[var(--fg)] sm:mt-7">
-                  <MaskedLine immediate delay={HERO_DELAY.headlineLine1}>
-                    Mindful
-                  </MaskedLine>
+                <h1
+                  style={{ letterSpacing: "-0.03em" }}
+                  className="display-grotesk mt-5 min-w-0 text-[clamp(2.2rem,5.5vw,5rem)] font-extrabold tracking-[-0.03em] uppercase text-[var(--fg)] sm:mt-7"
+                >
+                  <span className="block overflow-x-visible overflow-y-clip whitespace-nowrap pb-[0.22em] -mb-[0.12em] pr-[0.08em] leading-[1.1]">
+                    <motion.span
+                      className="inline-block whitespace-nowrap will-change-transform"
+                      initial={{ y: "108%", opacity: 0 }}
+                      animate={{ y: "0%", opacity: 1 }}
+                      transition={{
+                        duration: MOTION_DURATION.lineReveal,
+                        delay: HERO_DELAY.headlineLine1,
+                        ease: EDITORIAL_EASE,
+                      }}
+                    >
+                      Mindful
+                    </motion.span>
+                  </span>
                   <MaskedLine immediate delay={HERO_DELAY.headlineLine2}>
                     <span className="display-serif text-[1.08em] font-normal lowercase tracking-[-0.02em] text-[var(--accent)]">
                       Designer
